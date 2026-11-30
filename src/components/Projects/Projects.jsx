@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { projects } from '../../data/projects'
 import ProjectCard from './ProjectCard'
 import styles from './Projects.module.css'
@@ -8,15 +8,22 @@ const Projects = () => {
   const [projectObject, setProjectObject] = useState(null)
   const featuredProject = projects.find(project => project.featured)
   const remainingProjects = projects.filter(project => !project.featured)
-
+  const saveUserClick = useRef()
   // FUNCTIONS
-  const handleOpenModal = (project) => {
+  const handleOpenModal = (project, e) => {
+    saveUserClick.current = e.currentTarget
     setProjectObject(project)
   }
 
   const handleCloseModal = () => {
     setProjectObject(null)
   }
+
+  useEffect(() => {
+    if (!projectObject && saveUserClick.current) {
+      saveUserClick.current.focus()
+    }
+  }, [projectObject])
 
   return (
     <section id="projects">
@@ -40,7 +47,7 @@ const Projects = () => {
                 techsContainer={styles.featuredTechs}
                 technology={styles.featuredTech}
                 linksContainer={styles.featuredLinksCont}
-                openModal={() => handleOpenModal(featuredProject)}
+                openModal={(e) => handleOpenModal(featuredProject, e)}
               /> :
               <div>
                 Coming Soon!
@@ -60,7 +67,7 @@ const Projects = () => {
                 techsContainer={styles.projectTechs}
                 technology={styles.projectTech}
                 linksContainer={styles.projectLinksCont}
-                openModal={() => handleOpenModal(project)}
+                openModal={(e) => handleOpenModal(project, e)}
               />
             ))
             }

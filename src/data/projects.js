@@ -48,6 +48,7 @@ export const projects = [
     title: "Admin Dashboard",
     description: "A responsive dashboard interface for presenting data and monitoring key information.",
     type: "Follow Along",
+    features: ["Many Apps in one project", "Responsive project", "Easy to navigate"],
     technologies: ["React", "Syncfusion", "Tailwind", "CSS", "JavaScript"],
     image: "https://thumbs.dreamstime.com/b/dashboard-app-ui-webpage-analytics-charts-graphs-financial-data-visualization-dashboards-marketing-kpi-statistics-vector-325093177.jpg?w=768",
     github: 'https://github.com/Meedo-ema/my-portfolio',
